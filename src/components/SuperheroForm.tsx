@@ -47,14 +47,16 @@ const SuperheroForm: React.FC = () => {
     );
   };
 
+  const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    alert("Form Submitted");
+  };
+
   return (
     <div className="form-wrap">
       <h2>Superhero Application Form</h2>
       <p>Please complete all fields</p>
-      <form
-        method="post"
-        action="https://superhero-application-form.freecodecamp.org"
-      >
+      <form method="post" onSubmit={handleSubmit}>
         <div className="section">
           <label>
             Hero Name{" "}
